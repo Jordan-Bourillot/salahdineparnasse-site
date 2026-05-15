@@ -1,0 +1,389 @@
+---
+import Base from "../layouts/Base.astro";
+import Reveal from "../components/Reveal.astro";
+import CountUp from "../components/CountUp.astro";
+import { profile, record } from "../data/profile";
+
+const bioCourt = `Salahdine Parnasse « Le Prodige », né le 4 décembre 1997 à Aubervilliers. Plus jeune double champion de l'histoire du KSW (poids plumes + poids légers, septembre 2023). 22 victoires pour 2 défaites en MMA pro. Formé depuis ses 11 ans à l'Atch Academy. Débuts US sous bannière Most Valuable Promotions le 16 mai 2026, diffusion Netflix.`;
+
+const bioLong = `Salahdine Parnasse, né le 4 décembre 1997 à Aubervilliers d'un père guadeloupéen militaire et d'une mère marocaine, est inscrit à 11 ans à l'Atch Academy de Stéphane Chaufourier — la salle qu'il n'a plus quittée depuis. Premier combat pro à 17 ans, signature au KSW à 20 ans après 11 combats invaincus. À 21 ans, il décroche le titre intérimaire KSW Featherweight (avril 2019). En décembre 2021 il reprend le titre régulier des poids plumes (3ᵉ double champion de l'histoire de l'organisation), puis le 30 septembre 2023 à Gdańsk il empile sur ce titre celui des poids légers : à 25 ans il devient le PLUS JEUNE double champion de l'histoire du KSW. Il défend ensuite sa ceinture face à Wilson Varela (Nanterre, 2024), Marian Ziółkowski (Lyon, 2025) puis Marcin Held (Radom, janvier 2026). Record total : 22 victoires (7 KO/TKO, 7 soumissions, 8 décisions), 2 défaites sur 24 combats pros. En octobre 2025, il inaugure sa carrière professionnelle en boxe anglaise par un KO au 2ᵉ round face à l'ex-champion d'Europe EBU des super-légers Franck Petitjean. Libéré du KSW à sa demande le 18 avril 2026, il signe avec Most Valuable Promotions et fait ses débuts US le 16 mai 2026 face à Kenneth Cross, diffusion Netflix.`;
+
+const downloadable = [
+  { label: "Press kit complet (PDF)", href: "#", note: "À venir — écrire à presse@salahdineparnasse.fr" },
+  { label: "Photos HD (ZIP)",          href: "#", note: "À venir — écrire à presse@salahdineparnasse.fr" },
+];
+---
+
+<Base
+  title={`Media Kit — ${profile.nickname}`}
+  description="Toutes les infos clés sur Salahdine Parnasse pour la presse et les sponsors : bio, palmarès, photos, contacts."
+>
+  <section class="page-header section">
+    <div class="container">
+      <Reveal>
+        <span class="eyebrow">Media Kit</span>
+        <h1>Tout ce qu'il faut pour parler de Salahdine Parnasse</h1>
+        <p class="lead">
+          Bio courte, bio longue, audience, palmarès, photos, contacts presse — en accès libre.
+          Pour toute demande spécifique, écris à
+          {" "}<a href="mailto:presse@salahdineparnasse.fr" class="lead-link">presse@salahdineparnasse.fr</a>.
+        </p>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section quick-stats">
+    <div class="container">
+      <div class="kit-stats">
+        <Reveal class="kit-stat" delay={0}>
+          <span class="kit-num"><CountUp to={2} /></span>
+          <span class="kit-label">Ceintures KSW simultanées</span>
+        </Reveal>
+        <Reveal class="kit-stat" delay={70}>
+          <span class="kit-num"><CountUp to={record.pro.w} /></span>
+          <span class="kit-label">Victoires MMA pro</span>
+        </Reveal>
+        <Reveal class="kit-stat" delay={140}>
+          <span class="kit-num"><CountUp to={25} suffix=" ans" /></span>
+          <span class="kit-label">À la double couronne KSW</span>
+        </Reveal>
+        <Reveal class="kit-stat" delay={210}>
+          <span class="kit-num">{record.pro.w}–{record.pro.l}</span>
+          <span class="kit-label">Record MMA pro</span>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bio-section">
+    <div class="container">
+      <Reveal>
+        <h2>Bio</h2>
+      </Reveal>
+      <Reveal class="bio-card" delay={80}>
+        <h3>Bio courte (≈ 60 mots)</h3>
+        <p>{bioCourt}</p>
+        <button class="copy-btn" data-copy={bioCourt}>Copier</button>
+      </Reveal>
+      <Reveal class="bio-card" delay={160}>
+        <h3>Bio longue (≈ 220 mots)</h3>
+        <p>{bioLong}</p>
+        <button class="copy-btn" data-copy={bioLong}>Copier</button>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section infos-section">
+    <div class="container infos-grid">
+      <Reveal class="info-block">
+        <span class="info-eyebrow">État civil &amp; sport</span>
+        <ul class="info-list">
+          <li class="info-row"><span class="info-label">Nom</span><span class="info-value">{profile.name}</span></li>
+          <li class="info-row"><span class="info-label">Alias</span><span class="info-value">{profile.signature}</span></li>
+          <li class="info-row"><span class="info-label">Né le</span><span class="info-value">4 décembre 1997</span></li>
+          <li class="info-row"><span class="info-label">Origine</span><span class="info-value">{profile.birthPlace}</span></li>
+          <li class="info-row"><span class="info-label">Nationalités</span><span class="info-value">{profile.nationality}</span></li>
+          <li class="info-row"><span class="info-label">Camp</span><span class="info-value">{profile.team}</span></li>
+          <li class="info-row"><span class="info-label">Base</span><span class="info-value">{profile.city}</span></li>
+          <li class="info-row"><span class="info-label">Catégorie</span><span class="info-value">{profile.weightClass}</span></li>
+          <li class="info-row"><span class="info-label">Taille</span><span class="info-value">{profile.height}</span></li>
+          <li class="info-row"><span class="info-label">Allonge</span><span class="info-value">{profile.reach}</span></li>
+          <li class="info-row"><span class="info-label">Garde</span><span class="info-value">{profile.stance}</span></li>
+          <li class="info-row"><span class="info-label">Disciplines</span><span class="info-value">{profile.disciplines.join(", ")}</span></li>
+        </ul>
+      </Reveal>
+      <Reveal class="info-block" delay={120}>
+        <span class="info-eyebrow">Réseaux officiels</span>
+        <ul class="socials-list">
+          <li>
+            <a href="https://www.instagram.com/salahdineparnasse/" target="_blank" rel="noopener noreferrer">
+              <span class="soc-platform">Instagram</span>
+              <span class="soc-handle">@salahdineparnasse</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@salahdineparnasse" target="_blank" rel="noopener noreferrer">
+              <span class="soc-platform">TikTok</span>
+              <span class="soc-handle">@salahdineparnasse</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/SalahdineP" target="_blank" rel="noopener noreferrer">
+              <span class="soc-platform">X (Twitter)</span>
+              <span class="soc-handle">@SalahdineP</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.projektparnasse.com" target="_blank" rel="noopener noreferrer">
+              <span class="soc-platform">Site programme</span>
+              <span class="soc-handle">projektparnasse.com</span>
+            </a>
+          </li>
+        </ul>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section downloads-section">
+    <div class="container">
+      <Reveal><h2>Téléchargements</h2></Reveal>
+      <div class="downloads">
+        {downloadable.map((d, i) => {
+          const Tag = d.href === "#" ? "div" : "a";
+          return (
+            <Reveal delay={i * 50}>
+              <Tag class:list={["download", { "download-disabled": d.href === "#" }]} href={d.href !== "#" ? d.href : undefined} download={d.href !== "#" ? "" : undefined} target={d.href !== "#" ? "_blank" : undefined} rel={d.href !== "#" ? "noopener" : undefined}>
+                <span class="dl-icon" aria-hidden="true">⬇</span>
+                <div class="dl-body">
+                  <strong>{d.label}</strong>
+                  <span class="dl-note">{d.note}</span>
+                </div>
+              </Tag>
+            </Reveal>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-cta">
+    <div class="container">
+      <Reveal>
+        <h2>Une demande spécifique ?</h2>
+        <p>Photo non listée, interview, accès vestiaire, droit de citation… écris-nous.</p>
+        <div class="cta-row">
+          <a href="mailto:presse@salahdineparnasse.fr" class="btn">presse@salahdineparnasse.fr</a>
+          <a href="/contact" class="btn btn-ghost">Formulaire de contact</a>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .page-header { padding-top: 4rem; padding-bottom: 2rem; }
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    color: var(--accent);
+    letter-spacing: 0.22em;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  .lead { color: var(--text-dim); font-size: 1.15rem; max-width: 48rem; margin-top: 1rem; line-height: 1.6; }
+  .lead-link { color: var(--accent); font-weight: 600; }
+
+  .quick-stats { padding-top: 0; padding-bottom: 3rem; }
+  .kit-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .kit-stat {
+    padding: 1.75rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .kit-num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .kit-label {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .bio-section { background: var(--bg-elevated); }
+  .bio-card {
+    background: var(--bg-card);
+    padding: 1.75rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-top: 1.5rem;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+  }
+  .bio-card h3 { font-size: 1.05rem; margin-bottom: 0.75rem; color: var(--text); }
+  .bio-card p { color: var(--text); line-height: 1.7; }
+  .copy-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.4rem 0.8rem;
+    background: var(--bg-elevated);
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-family: var(--font-body);
+    transition: all 0.15s ease;
+  }
+  .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+  .copy-btn.copied { background: var(--accent); color: white; border-color: var(--accent); }
+
+  .infos-section { padding-top: 2rem; padding-bottom: 4rem; }
+  .infos-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .infos-grid { grid-template-columns: 1fr; } }
+  .info-block {
+    background: var(--bg-card);
+    padding: 2rem 2.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+  .info-block::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.75rem;
+    bottom: 1.75rem;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    opacity: 0.85;
+  }
+  .info-eyebrow {
+    display: block;
+    font-family: var(--font-display);
+    color: var(--accent);
+    letter-spacing: 0.22em;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+  }
+  .info-list { list-style: none; padding: 0; margin: 0; }
+  .info-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1.25rem;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label {
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .info-value {
+    text-align: right;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.97rem;
+    line-height: 1.4;
+  }
+
+  .socials-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  .socials-list li { padding: 0; }
+  .socials-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  }
+  .socials-list a:hover {
+    border-color: var(--accent);
+    transform: translateX(3px);
+    color: var(--text);
+  }
+  .soc-platform {
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: var(--font-display);
+  }
+  .soc-handle {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  .downloads-section { background: var(--bg-elevated); }
+  .downloads {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .download {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    color: var(--text);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  a.download:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .download-disabled { opacity: 0.6; cursor: not-allowed; }
+  .dl-icon {
+    font-size: 1.6rem;
+    color: var(--accent);
+  }
+  .dl-body { display: flex; flex-direction: column; gap: 0.2rem; }
+  .dl-body strong { color: var(--text); font-weight: 600; }
+  .dl-note { color: var(--text-dim); font-size: 0.82rem; }
+
+  .contact-cta {
+    background:
+      radial-gradient(ellipse at center, rgba(163, 22, 40, 0.14), transparent 70%),
+      var(--bg);
+    text-align: center;
+  }
+  .contact-cta h2 { margin-bottom: 1rem; }
+  .contact-cta p { color: var(--text-dim); margin-bottom: 2rem; }
+  .cta-row { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
+</style>
+
+<script is:inline>
+  (function() {
+    document.querySelectorAll('.copy-btn').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const t = b.dataset.copy || '';
+        try {
+          await navigator.clipboard.writeText(t);
+          b.classList.add('copied');
+          const orig = b.textContent;
+          b.textContent = 'Copié ✓';
+          setTimeout(() => { b.classList.remove('copied'); b.textContent = orig; }, 1600);
+        } catch (e) { console.warn(e); }
+      });
+    });
+  })();
+</script>

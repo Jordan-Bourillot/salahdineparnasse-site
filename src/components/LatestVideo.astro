@@ -1,0 +1,93 @@
+---
+import { socials } from "../data/profile";
+// Pas de chaîne YouTube officielle confirmée à ce jour : on met en avant
+// le compte Instagram (le plus actif) avec un visuel cohérent.
+---
+
+<a class="latest-video" href={socials.instagram.url} target="_blank" rel="noopener noreferrer">
+  <div class="lv-thumb-wrap" aria-hidden="true">
+    <div class="lv-thumb" style="background-image: url('/photos/hero-corridor.jpg');"></div>
+    <span class="lv-play-icon" aria-hidden="true">▶</span>
+  </div>
+  <div class="lv-meta">
+    <span class="lv-badge">Instagram · officiel</span>
+    <h3 class="lv-title">Suivre @salahdineparnasse</h3>
+    <p class="lv-desc">
+      Toutes les vidéos officielles (combats, training, behind-the-scenes) sont publiées en
+      premier sur Instagram. Une chaîne YouTube dédiée est en préparation.
+    </p>
+    <span class="lv-link">Ouvrir le profil Instagram ↗</span>
+  </div>
+</a>
+
+<style>
+  .latest-video {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    color: var(--text);
+  }
+  .latest-video::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 4px;
+    background: var(--accent);
+    z-index: 3;
+  }
+  .latest-video:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  @media (max-width: 800px) { .latest-video { grid-template-columns: 1fr; } }
+  .lv-thumb-wrap { position: relative; background: #000; aspect-ratio: 16 / 9; }
+  .lv-thumb {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.85;
+    transition: transform 0.35s ease, opacity 0.2s ease;
+  }
+  .latest-video:hover .lv-thumb { transform: scale(1.04); opacity: 1; }
+  .lv-play-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.6);
+    pointer-events: none;
+  }
+  .lv-meta {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    justify-content: center;
+  }
+  .lv-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.25rem 0.7rem;
+    background: rgba(163, 22, 40, 0.16);
+    color: var(--accent);
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .lv-meta h3 { font-size: clamp(1.3rem, 2.3vw, 1.85rem); line-height: 1.15; }
+  .lv-desc { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; }
+  .lv-link { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-top: 0.5rem; }
+</style>

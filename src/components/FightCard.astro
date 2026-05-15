@@ -1,0 +1,275 @@
+---
+import type { Fight } from "../data/profile";
+
+interface Props {
+  fight: Fight;
+  highlight?: boolean;
+}
+
+const { fight, highlight = false } = Astro.props;
+
+const resultLabel = { W: "Victoire", L: "Défaite", D: "Nul", NC: "No Contest" }[fight.result];
+const resultClass = `result-${fight.result.toLowerCase()}`;
+const d = new Date(fight.date);
+const dayNum = d.toLocaleDateString("fr-FR", { day: "numeric" });
+const monthAbbr = d.toLocaleDateString("fr-FR", { month: "short" }).replace(".", "").toUpperCase();
+const year = d.getFullYear();
+const fullDate = d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+
+const methodTags: string[] = [];
+if (fight.method) methodTags.push(fight.method);
+if (fight.round) methodTags.push(`Round ${fight.round}`);
+if (fight.time) methodTags.push(fight.time);
+if (fight.discipline) methodTags.push(fight.discipline);
+---
+
+<article class:list={["fight-card", resultClass, { "fight-highlight": highlight }]}>
+  <div class="fight-date" aria-label={fullDate}>
+    <span class="fight-day">{dayNum}</span>
+    <span class="fight-month">{monthAbbr}</span>
+    <span class="fight-year">{year}</span>
+  </div>
+
+  <div class="fight-body">
+    <div class="fight-top">
+      <span class="fight-event">{fight.event}</span>
+      {fight.venue && <span class="fight-venue">{fight.venue}</span>}
+    </div>
+
+    <div class="fight-matchup">
+      <span class="fight-vs">VS</span>
+      <span class="fight-opponent">{fight.opponent}</span>
+    </div>
+
+    {methodTags.length > 0 && (
+      <ul class="fight-tags">
+        {methodTags.map((t) => <li>{t}</li>)}
+      </ul>
+    )}
+
+    {fight.note && <p class="fight-note">{fight.note}</p>}
+
+    {fight.videoUrl && (
+      <a href={fight.videoUrl} target="_blank" rel="noopener noreferrer" class="fight-watch">
+        Voir le combat <span aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
+
+  <div class={`fight-result-badge ${resultClass}`}>
+    <span class="result-letter">{fight.result}</span>
+    <span class="result-label">{resultLabel}</span>
+  </div>
+</article>
+
+<style is:global>
+  .fight-card {
+    display: grid;
+    grid-template-columns: 112px 1fr 96px;
+    gap: 1.5rem;
+    padding: 1.5rem 1.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .fight-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--accent);
+    opacity: 0.85;
+  }
+  .fight-card.result-w::before { background: linear-gradient(180deg, #4ade80, #16a34a); }
+  .fight-card.result-l::before { background: linear-gradient(180deg, #f87171, #b91c1c); }
+  .fight-card.result-d::before, .fight-card.result-nc::before { background: linear-gradient(180deg, #a3a3a3, #525252); }
+
+  .fight-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent);
+  }
+
+  .fight-highlight {
+    background:
+      radial-gradient(ellipse at top right, rgba(200, 162, 74, 0.10), transparent 60%),
+      var(--bg-card);
+    border-color: rgba(200, 162, 74, 0.45);
+  }
+
+  /* --- DATE --- */
+  .fight-date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 0.1rem;
+    line-height: 1;
+  }
+  .fight-day {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .fight-month {
+    font-family: var(--font-display);
+    color: var(--accent);
+    font-size: 1.05rem;
+    letter-spacing: 0.18em;
+    margin-top: 0.3rem;
+  }
+  .fight-year {
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    margin-top: 0.3rem;
+    font-family: var(--font-display);
+  }
+
+  /* --- BODY --- */
+  .fight-body { min-width: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  .fight-top { display: flex; flex-direction: column; gap: 0.15rem; }
+  .fight-event {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    color: var(--text);
+    text-transform: uppercase;
+  }
+  .fight-venue {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    letter-spacing: 0.02em;
+  }
+  .fight-matchup {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-top: 0.25rem;
+  }
+  .fight-vs {
+    font-family: var(--font-display);
+    color: var(--accent);
+    font-size: 0.9rem;
+    letter-spacing: 0.18em;
+  }
+  .fight-opponent {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .fight-tags {
+    list-style: none;
+    padding: 0;
+    margin: 0.35rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .fight-tags li {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.7rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    letter-spacing: 0.04em;
+  }
+  .fight-note {
+    margin-top: 0.4rem;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    font-style: italic;
+    max-width: 50rem;
+  }
+  .fight-watch {
+    align-self: flex-start;
+    margin-top: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .fight-watch:hover { color: var(--accent-hover); }
+
+  /* --- RESULT BADGE --- */
+  .fight-result-badge {
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .fight-result-badge.result-w {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(34, 197, 94, 0.06));
+    border-color: rgba(34, 197, 94, 0.4);
+    color: #16a34a;
+  }
+  :root[data-theme="dark"] .fight-result-badge.result-w,
+  :root[data-theme="dim"] .fight-result-badge.result-w { color: #4ade80; }
+  .fight-result-badge.result-l {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(220, 38, 38, 0.06));
+    border-color: rgba(220, 38, 38, 0.4);
+    color: #b91c1c;
+  }
+  :root[data-theme="dark"] .fight-result-badge.result-l,
+  :root[data-theme="dim"] .fight-result-badge.result-l { color: #f87171; }
+  .fight-result-badge.result-d,
+  .fight-result-badge.result-nc {
+    background: linear-gradient(135deg, rgba(163, 163, 163, 0.18), rgba(163, 163, 163, 0.04));
+    border-color: rgba(163, 163, 163, 0.35);
+    color: var(--text-dim);
+  }
+  .fight-result-badge .result-letter {
+    font-family: var(--font-display);
+    font-size: 3.2rem;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+  .fight-result-badge .result-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    margin-top: 0.3rem;
+    font-family: var(--font-display);
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 700px) {
+    .fight-card {
+      grid-template-columns: 80px 1fr;
+      gap: 1rem;
+      padding: 1.25rem 1.25rem;
+    }
+    .fight-result-badge {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      width: 100%;
+      height: auto;
+      padding: 0.6rem;
+      flex-direction: row;
+      gap: 0.75rem;
+    }
+    .fight-result-badge .result-letter { font-size: 2rem; }
+    .fight-day { font-size: 2.4rem; }
+  }
+</style>

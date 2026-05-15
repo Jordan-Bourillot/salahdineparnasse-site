@@ -1,0 +1,550 @@
+---
+import Base from "../layouts/Base.astro";
+import Reveal from "../components/Reveal.astro";
+import { profile, record } from "../data/profile";
+
+const timeline = [
+  {
+    year: "4 déc. 1997",
+    title: "Naissance à Aubervilliers",
+    body: "Salahdine Parnasse naît en Seine-Saint-Denis d'un père guadeloupéen, militaire stationné en France, et d'une mère marocaine.",
+  },
+  {
+    year: "2008",
+    title: "Premiers pas au MMA Center Fitness, à 11 ans",
+    body: "Passé par hasard devant la salle d'Aubervilliers, il s'inscrit auprès de Stéphane Chaufourier (« Atch »). Il ne quittera plus la structure.",
+  },
+  {
+    year: "2012-2014",
+    title: "CAP, Bac pro et boulot de plombier",
+    body: "En parallèle de l'entraînement, il décroche un CAP puis un Bac professionnel en installation des systèmes énergétiques et exerce comme plombier à Aubervilliers.",
+  },
+  {
+    year: "2013",
+    title: "Tournoi Road to the Contenders",
+    body: "À 15-16 ans, il remporte ce tournoi amateur de référence en France — premier signal fort envoyé au milieu.",
+  },
+  {
+    year: "20 juin 2015",
+    title: "Premier combat professionnel à 17 ans",
+    body: "Salahdine soumet Jordan Berger par étranglement arm-triangle pour son entrée chez les pros.",
+  },
+  {
+    year: "2015-2017",
+    title: "Marche en avant invaincue",
+    body: "Onze combats pros, dix victoires et un nul, sans la moindre défaite avant ses 20 ans. Le KSW frappe à la porte.",
+  },
+  {
+    year: "23 déc. 2017",
+    title: "Début KSW à Wrocław",
+    body: "Premier combat à la KSW face à Łukasz Rajewski : victoire par décision unanime.",
+  },
+  {
+    year: "27 avr. 2019",
+    title: "Premier titre KSW (intérimaire Featherweight)",
+    body: "À 21 ans, Salahdine décroche la ceinture intérimaire des poids plumes par TKO face à Daniel Torres à Łódź.",
+  },
+  {
+    year: "18 déc. 2021",
+    title: "Reconquête du titre Featherweight",
+    body: "KSW 65 : il reprend la ceinture des poids plumes et devient le troisième double champion de l'histoire du KSW.",
+  },
+  {
+    year: "30 sept. 2023",
+    title: "Plus jeune double champion de l'histoire du KSW",
+    body: "À 25 ans, il bat Roman Szymański au KSW 87 à Gdańsk et empile le titre des poids légers sur celui des poids plumes — record absolu de précocité au KSW.",
+  },
+  {
+    year: "20 déc. 2024",
+    title: "Première grande date à Paris",
+    body: "KSW 101 à la Paris La Défense Arena : victoire à domicile face à Wilson Varela devant un public français.",
+  },
+  {
+    year: "10 mai 2025",
+    title: "Premier KSW à Lyon",
+    body: "Au KSW 106, Salahdine signe une nouvelle victoire face à Marian Ziółkowski — le KSW pose officiellement le pied en France.",
+  },
+  {
+    year: "4 oct. 2025",
+    title: "Début pro en boxe anglaise",
+    body: "À Paris, il signe ses premiers pas pros en boxe par un KO au 2ᵉ round face à l'ex-champion d'Europe EBU Franck Petitjean.",
+  },
+  {
+    year: "17 janv. 2026",
+    title: "KSW 114 — Marcin Held vaincu",
+    body: "Dernière apparition KSW avant le départ de l'organisation : victoire à Radom face à Marcin Held (31 V – 10 D).",
+  },
+  {
+    year: "18 avr. 2026",
+    title: "Libéré du KSW",
+    body: "Le KSW libère Salahdine de son contrat à sa demande, ouvrant la voie à une signature avec Most Valuable Promotions.",
+  },
+  {
+    year: "16 mai 2026",
+    title: "Début Most Valuable Promotions — diffusion Netflix",
+    body: "Premier combat aux États-Unis sous bannière MVP, face à Kenneth Cross, diffusé sur Netflix.",
+  },
+];
+
+const facts = [
+  { label: "Né le", value: "4 décembre 1997" },
+  { label: "Lieu de naissance", value: profile.birthPlace },
+  { label: "Nationalités", value: profile.nationality },
+  { label: "Catégorie", value: profile.weightClass },
+  { label: "Taille", value: profile.height },
+  { label: "Allonge", value: profile.reach },
+  { label: "Garde", value: profile.stance },
+  { label: "Camp", value: profile.team },
+  { label: "Disciplines", value: profile.disciplines.join(", ") },
+  { label: "Record MMA", value: `${record.pro.w}-${record.pro.l}-${record.pro.d}` },
+  { label: "Record boxe", value: `${record.boxe.w}-${record.boxe.l}-${record.boxe.d}` },
+];
+---
+
+<Base
+  title={`Parcours — ${profile.nickname}`}
+  description="Parcours de Salahdine Parnasse « Le Prodige » : plus jeune double champion de l'histoire du KSW, 22 victoires pour 2 défaites en MMA pro, formé à l'Atch Academy d'Aubervilliers."
+>
+  <section class="page-header section">
+    <div class="container">
+      <Reveal>
+        <span class="eyebrow">Parcours</span>
+        <h1 class="h1-parcours"><span class="line-1">« Le Prodige »</span><span class="line-2">D'Aubervilliers<br />au sommet du KSW</span></h1>
+        <p class="lead">
+          Salahdine Parnasse, né le 4 décembre 1997 à Aubervilliers, formé depuis ses 11 ans
+          à l'Atch Academy. Plus jeune double champion de l'histoire du KSW (poids plumes +
+          poids légers), 22 victoires pour 2 défaites en MMA pro. Aujourd'hui en route vers
+          la scène américaine sous bannière Most Valuable Promotions.
+        </p>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section bio-section">
+    <div class="container bio-grid">
+      <Reveal class="bio-text">
+        <span class="bio-eyebrow">Bio</span>
+        <h2>Qui est Salahdine Parnasse</h2>
+        <p class="bio-lead">
+          Né à Aubervilliers le 4 décembre 1997. Père guadeloupéen militaire, mère marocaine,
+          11 ans passés à l'Atch Academy de Stéphane Chaufourier : la trajectoire la plus
+          précoce du MMA français contemporain.
+        </p>
+
+        <h3 class="bio-chapter"><span>01</span> Les fondations</h3>
+        <p>
+          Inscrit à 11 ans après être passé devant la salle d'Aubervilliers, Salahdine
+          construit en silence pendant que ses copains de tatami s'agitent. CAP et Bac pro
+          en installation des systèmes énergétiques en poche, il enchaîne les heures de
+          plomberie et les heures de sparring. À 15 ans, il remporte le tournoi amateur
+          <strong> Road to the Contenders</strong>. Premier combat pro à 17 ans, par
+          étranglement arm-triangle.
+        </p>
+
+        <h3 class="bio-chapter"><span>02</span> L'ascension KSW</h3>
+        <p>
+          Signé par le KSW à 20 ans après 11 combats pros invaincus (10 V – 1 N), il décroche
+          le titre intérimaire des poids plumes à 21 ans (avril 2019, vs Daniel Torres). En
+          2021, il récupère le titre régulier — il est alors le 3ᵉ double champion de
+          l'histoire du KSW.
+        </p>
+        <p>
+          Le 30 septembre 2023 à Gdańsk, il bat Roman Szymański et empile le titre des poids
+          légers sur celui des poids plumes : à 25 ans, il devient le
+          <strong> plus jeune double champion de l'histoire du KSW</strong>. Il défend
+          ensuite sa ceinture face à Wilson Varela (Nanterre, 2024), Marian Ziółkowski
+          (Lyon, 2025) et Marcin Held (Radom, janv. 2026).
+        </p>
+
+        <h3 class="bio-chapter"><span>03</span> Le cap américain</h3>
+        <p>
+          Libéré du KSW à sa demande le 18 avril 2026, il signe avec
+          <strong> Most Valuable Promotions</strong> (Jake Paul / Nakisa Bidarian) et fait
+          ses débuts US le 16 mai 2026 face à Kenneth Cross, diffusion Netflix. En parallèle,
+          il a inauguré sa carrière professionnelle en boxe anglaise par un KO au 2ᵉ round
+          face à l'ex-champion d'Europe EBU des super-légers Franck Petitjean (Paris,
+          octobre 2025).
+        </p>
+        <p class="bio-quote">« Si je vais à l'UFC, c'est direct pour le top 5. »</p>
+      </Reveal>
+
+      <Reveal class="bio-facts" delay={150}>
+        <span class="facts-eyebrow">En bref</span>
+        <dl>
+          {facts.map((f) => (
+            <div class="fact-row">
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section timeline-section">
+    <div class="container">
+      <Reveal>
+        <span class="section-eyebrow">Étapes clés</span>
+        <h2>La trajectoire en {timeline.length} dates</h2>
+      </Reveal>
+      <ol class="timeline">
+        {
+          timeline.map((step, i) => (
+            <Reveal as="li" class="t-item" delay={i * 40}>
+              <div class="t-marker" aria-hidden="true">
+                <span class="t-dot"></span>
+              </div>
+              <div class="t-year-col">
+                <span class="t-year">{step.year}</span>
+              </div>
+              <div class="t-card">
+                <h3 class="t-title">{step.title}</h3>
+                <p class="t-body">{step.body}</p>
+              </div>
+            </Reveal>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section honors-section">
+    <div class="container">
+      <Reveal>
+        <span class="section-eyebrow">Palmarès</span>
+        <h2>Titres &amp; distinctions</h2>
+      </Reveal>
+      <ul class="honors">
+        <li class="honor-card highlight">
+          <span class="honor-badge">2023</span>
+          <div class="honor-body">
+            <strong class="honor-title">Plus jeune double champion KSW</strong>
+            <span class="honor-detail">À 25 ans, ceintures Featherweight (-66 kg) et Lightweight (-70 kg) portées simultanément.</span>
+          </div>
+        </li>
+        <li class="honor-card">
+          <span class="honor-badge">×2</span>
+          <div class="honor-body">
+            <strong class="honor-title">Champion KSW Featherweight</strong>
+            <span class="honor-detail">Ceinture intérimaire en 2019, ceinture régulière reprise en décembre 2021 (2ᵉ règne).</span>
+          </div>
+        </li>
+        <li class="honor-card">
+          <span class="honor-badge">1×</span>
+          <div class="honor-body">
+            <strong class="honor-title">Champion KSW Lightweight</strong>
+            <span class="honor-detail">Titre décroché face à Roman Szymański au KSW 87, défendu face à Varela, Ziółkowski et Held.</span>
+          </div>
+        </li>
+        <li class="honor-card">
+          <span class="honor-badge">22-2</span>
+          <div class="honor-body">
+            <strong class="honor-title">Record MMA professionnel</strong>
+            <span class="honor-detail">22 victoires (7 KO/TKO, 7 soumissions, 8 décisions), 2 défaites sur 24 combats pros.</span>
+          </div>
+        </li>
+        <li class="honor-card">
+          <span class="honor-badge">2013</span>
+          <div class="honor-body">
+            <strong class="honor-title">Road to the Contenders</strong>
+            <span class="honor-detail">Tournoi amateur de référence remporté à 15-16 ans.</span>
+          </div>
+        </li>
+        <li class="honor-card">
+          <span class="honor-badge">2026</span>
+          <div class="honor-body">
+            <strong class="honor-title">Signature Most Valuable Promotions</strong>
+            <span class="honor-detail">Premier combat US le 16 mai 2026, diffusion Netflix, face à Kenneth Cross.</span>
+          </div>
+        </li>
+        <li class="honor-card">
+          <span class="honor-badge">1 KO</span>
+          <div class="honor-body">
+            <strong class="honor-title">Début professionnel en boxe anglaise</strong>
+            <span class="honor-detail">KO au 2ᵉ round face à l'ex-champion d'Europe EBU Franck Petitjean (Paris, octobre 2025).</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .page-header { padding-top: 4rem; padding-bottom: 3rem; }
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  .h1-parcours {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+    line-height: 0.95;
+  }
+  .h1-parcours .line-1 {
+    color: var(--accent);
+    font-size: 0.55em;
+    letter-spacing: 0.04em;
+  }
+  .h1-parcours .line-2 { display: block; }
+  .lead {
+    color: var(--text-dim);
+    font-size: 1.15rem;
+    max-width: 45rem;
+    margin-top: 1rem;
+  }
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+  }
+  @media (max-width: 800px) {
+    .bio-grid { grid-template-columns: 1fr; }
+  }
+  .bio-section { padding-top: 3rem; padding-bottom: 5rem; }
+  .bio-eyebrow, .facts-eyebrow, .section-eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    color: var(--accent);
+    letter-spacing: 0.22em;
+    font-size: 0.85rem;
+    margin-bottom: 0.9rem;
+    text-transform: uppercase;
+  }
+  .bio-text h2 {
+    margin-bottom: 2rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+  }
+  .bio-lead {
+    color: var(--text);
+    font-size: 1.25rem;
+    line-height: 1.55;
+    margin-bottom: 2.5rem;
+    max-width: 38rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .bio-chapter {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    text-transform: uppercase;
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+  .bio-chapter span {
+    font-family: var(--font-display);
+    color: var(--accent);
+    font-size: 0.85em;
+    letter-spacing: 0.04em;
+  }
+  .bio-text p {
+    color: var(--text-dim);
+    line-height: 1.75;
+    margin-bottom: 1.2rem;
+    font-size: 1.02rem;
+    max-width: 42rem;
+  }
+  .bio-text p strong { color: var(--text); font-weight: 600; }
+  .bio-quote {
+    font-family: var(--font-display);
+    color: var(--text);
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    margin-top: 1.5rem;
+    padding: 1.25rem 0 1.25rem 1.5rem;
+    border-left: 3px solid var(--accent);
+    max-width: 38rem;
+  }
+
+  .bio-facts {
+    padding: 1.75rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    align-self: start;
+    position: sticky;
+    top: 88px;
+    box-shadow: var(--shadow-sm);
+  }
+  .bio-facts .facts-eyebrow { margin-bottom: 1.25rem; }
+  .bio-facts dl { display: flex; flex-direction: column; }
+  .bio-facts .fact-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .bio-facts .fact-row:last-child { border-bottom: none; }
+  .bio-facts dt {
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+  .bio-facts dd {
+    font-weight: 600;
+    text-align: right;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .timeline-section { background: var(--bg-elevated); padding-top: 5rem; padding-bottom: 5rem; }
+  .timeline {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 170px;
+    width: 2px;
+    background: linear-gradient(180deg, transparent 0%, var(--accent) 6%, var(--accent) 94%, transparent 100%);
+    opacity: 0.5;
+  }
+  .t-item {
+    display: grid;
+    grid-template-columns: 150px 22px 1fr;
+    column-gap: 1.25rem;
+    row-gap: 0.5rem;
+    padding: 1.5rem 0;
+    position: relative;
+  }
+  .t-marker {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 0.35rem;
+  }
+  .t-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg-elevated), 0 0 0 5px var(--accent);
+    display: block;
+  }
+  .t-year-col {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+    padding-top: 0.1rem;
+  }
+  .t-year {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--accent);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .t-card {
+    grid-column: 3;
+    grid-row: 1;
+    padding: 1.1rem 1.4rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .t-card:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent);
+  }
+  .t-title {
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    line-height: 1.1;
+    margin-bottom: 0.55rem;
+  }
+  .t-body {
+    color: var(--text-dim);
+    line-height: 1.65;
+    font-size: 0.97rem;
+  }
+
+  @media (max-width: 700px) {
+    .timeline::before { left: 7px; }
+    .t-item {
+      grid-template-columns: 22px 1fr;
+      column-gap: 1rem;
+    }
+    .t-marker { grid-column: 1; grid-row: 1; padding-top: 0.4rem; }
+    .t-year-col { grid-column: 2; grid-row: 1; text-align: left; padding-top: 0; }
+    .t-card { grid-column: 2; grid-row: 2; }
+  }
+
+  .honors-section { padding-top: 5rem; padding-bottom: 5rem; }
+  .honors {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .honor-card {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    padding: 1.25rem 1.4rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .honor-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .honor-card.highlight {
+    background:
+      linear-gradient(135deg, rgba(163, 22, 40, 0.12), transparent 60%),
+      var(--bg-card);
+    border-left-width: 4px;
+  }
+  .honor-badge {
+    flex-shrink: 0;
+    min-width: 56px;
+    font-family: var(--font-display);
+    color: var(--accent);
+    font-size: 1.6rem;
+    line-height: 1;
+    padding-top: 0.1rem;
+    letter-spacing: 0.02em;
+  }
+  .honor-body { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+  .honor-title {
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.25;
+    color: var(--text);
+  }
+  .honor-detail {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+</style>
